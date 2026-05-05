@@ -1,0 +1,35 @@
+﻿/* Genel Ayarlar */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #fcfcfc;
+}
+
+/* Hero Section Özelleştirmesi */
+.hero-section {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    border-bottom: 1px solid #e0e0e0;
+}
+
+/* Navbar Link Hover Efekti */
+.navbar-dark .navbar-nav .nav-link {
+    transition: color 0.3s ease-in-out;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover {
+    color: #0dcaf0 !important;
+}
+
+/* Resim Gölgelendirmesi */
+.shadow-sm {
+    box-shadow: 0 .125rem .25rem rgba(0,0,0,.075)!important;
+    transition: transform 0.3s ease;
+}
+
+.shadow-sm:hover {
+    transform: scale(1.02);
+}
+
+/* Liste elemanları arkaplan düzeltmesi */
+.list-group-item {
+    border-color: rgba(0,0,0,0.1);
+}
