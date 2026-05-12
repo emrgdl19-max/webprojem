@@ -1,0 +1,67 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Sonucu | Emirhan Gedik</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body class="bg-light">
+
+    <div class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow-lg border-0 rounded-4">
+                    <div class="card-header bg-success text-white text-center py-4 rounded-top-4">
+                        <h2 class="mb-0">Mesajınız Başarıyla İletildi!</h2>
+                        <p class="mb-0 mt-2">İletişim formundan gönderdiğiniz veriler sunucuya ulaştı.</p>
+                    </div>
+                    <div class="card-body p-5">
+                        <h4 class="mb-4 text-primary border-bottom pb-2">Sunucuya Gelen Veriler (PHP POST)</h4>
+                        
+                        <?php
+                        // Formun POST metoduyla gelip gelmediğini kontrol ediyoruz
+                        if ($_SERVER["REQUEST_METHOD"] == "POST") {
+                            
+                            // Formdaki name özniteliklerinden verileri çekiyoruz
+                            // htmlspecialchars: Güvenlik için zararlı kodları (XSS) temizler
+                            $adSoyad = htmlspecialchars($_POST['adSoyad'] ?? 'Belirtilmedi');
+                            $email = htmlspecialchars($_POST['email'] ?? 'Belirtilmedi');
+                            $telefon = htmlspecialchars($_POST['telefon'] ?? 'Belirtilmedi');
+                            $konu = htmlspecialchars($_POST['konu'] ?? 'Belirtilmedi');
+                            $cinsiyet = htmlspecialchars($_POST['cinsiyet'] ?? 'Belirtilmedi');
+                            $mesaj = htmlspecialchars($_POST['mesaj'] ?? 'Belirtilmedi');
+                            $onay = isset($_POST['onay']) ? 'Kabul Edildi' : 'Kabul Edilmedi';
+
+                            // Ekrana düzenli yazdırma (HTML Tablosu ile)
+                            echo "<div class='table-responsive'>";
+                            echo "<table class='table table-hover table-bordered border-primary'>";
+                            echo "<tbody>";
+                            echo "<tr><th style='width: 30%;' class='bg-light'>Ad Soyad</th><td>$adSoyad</td></tr>";
+                            echo "<tr><th class='bg-light'>E-Posta Adresi</th><td>$email</td></tr>";
+                            echo "<tr><th class='bg-light'>Telefon</th><td>$telefon</td></tr>";
+                            echo "<tr><th class='bg-light'>Konu</th><td>$konu</td></tr>";
+                            echo "<tr><th class='bg-light'>Cinsiyet</th><td>$cinsiyet</td></tr>";
+                            echo "<tr><th class='bg-light'>Veri İşleme Onayı</th><td><span class='badge bg-success'>$onay</span></td></tr>";
+                            echo "<tr><th class='bg-light'>Mesaj</th><td>" . nl2br($mesaj) . "</td></tr>";
+                            echo "</tbody>";
+                            echo "</table>";
+                            echo "</div>";
+
+                        } else {
+                            // Eğer birisi butona basmadan direkt islem.php URL'sine girmeye çalışırsa
+                            echo "<div class='alert alert-danger' role='alert'>Bu sayfaya doğrudan erişim izniniz yok. Lütfen iletişim formunu kullanın.</div>";
+                        }
+                        ?>
+                        
+                        <div class="text-center mt-5">
+                            <a href="iletisim.html" class="btn btn-outline-primary px-4 py-2">Geri Dön</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
